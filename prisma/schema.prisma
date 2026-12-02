@@ -11,3 +11,142 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum Role {
+  USER
+  ADMIN
+
+  @@map("role")
+}
+
+enum SourceType {
+  BLOG
+  YOUTUBE
+  NEWSLETTER
+  AGGREGATOR
+
+  @@map("source_type")
+}
+
+enum ContentType {
+  ARTICLE
+  VIDEO
+  NEWSLETTER_ISSUE
+
+  @@map("content_type")
+}
+
+enum Language {
+  FR
+  EN
+
+  @@map("language")
+}
+
+model User {
+  id                   Int      @id @default(autoincrement())
+  email                String   @unique
+  password         String   @map("password")
+  role                 Role     @default(USER)
+  watchDurationMinutes Int?     @map("watch_duration_minutes")
+  onboardingCompleted  Boolean  @default(false) @map("onboarding_completed")
+  createdAt            DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  digests   Digest[]
+  rotations Rotation[]
+
+  @@map("users")
+}
+
+model Theme {
+  id              Int    @id @default(autoincrement())
+  label           String @unique
+  defaultPosition Int    @unique @map("default_position")
+
+  sources   Source[]
+  digests   Digest[]
+  rotations Rotation[]
+
+  @@map("themes")
+}
+
+model Source {
+  id       Int        @id @default(autoincrement())
+  name     String
+  feedUrl  String     @unique @map("feed_url")
+  type     SourceType
+  language Language
+  active   Boolean    @default(true)
+
+  themeId Int   @map("theme_id")
+  theme   Theme @relation(fields: [themeId], references: [id], onDelete: Restrict)
+
+  contents Content[]
+
+  @@index([themeId])
+  @@map("sources")
+}
+
+model Content {
+  id          Int         @id @default(autoincrement())
+  title       String
+  url         String      @unique
+  description String?
+  type        ContentType
+  publishedAt DateTime?   @map("published_at") @db.Timestamptz(3)
+  collectedAt DateTime    @default(now()) @map("collected_at") @db.Timestamptz(3)
+
+  sourceId Int    @map("source_id")
+  source   Source @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+
+  digests DigestContent[]
+
+  @@index([sourceId, publishedAt])
+  @@map("contents")
+}
+
+model Digest {
+  id          Int       @id @default(autoincrement())
+  date        DateTime  @db.Date
+  validatedAt DateTime? @map("validated_at") @db.Timestamptz(3)
+
+  userId Int  @map("user_id")
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  themeId Int   @map("theme_id")
+  theme   Theme @relation(fields: [themeId], references: [id], onDelete: Restrict)
+
+  contents DigestContent[]
+
+  @@unique([userId, date])
+  @@index([themeId])
+  @@map("digests")
+}
+
+model Rotation {
+  userId   Int @map("user_id")
+  themeId  Int @map("theme_id")
+  position Int
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  theme Theme @relation(fields: [themeId], references: [id], onDelete: Restrict)
+
+  @@id([userId, themeId])
+  @@unique([userId, position])
+  @@index([themeId])
+  @@map("rotations")
+}
+
+model DigestContent {
+  digestId  Int @map("digest_id")
+  contentId Int @map("content_id")
+  position  Int
+
+  digest  Digest  @relation(fields: [digestId], references: [id], onDelete: Cascade)
+  content Content @relation(fields: [contentId], references: [id], onDelete: Restrict)
+
+  @@id([digestId, contentId])
+  @@unique([digestId, position])
+  @@index([contentId])
+  @@map("digest_contents")
+}
