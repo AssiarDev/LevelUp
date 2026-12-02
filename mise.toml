@@ -6,6 +6,7 @@ cocogitto = "7.0.0"
 description = "Same checks as the pre-commit hook"
 run = [
   "npm run typecheck",
+  "npm run format:check",
   "npm test",
 ]
 
