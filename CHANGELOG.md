@@ -2,6 +2,16 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [0.2.0](https://github.com/AssiarDev/LevelUp/compare/19123bb10e68eb888863e7b40f3e69a6ece5179a..0.2.0) - 2026-12-02
+#### Features
+- (**digest**) add digest domain rules (#6) - ([6dfa3a5](https://github.com/AssiarDev/LevelUp/commit/6dfa3a5c45b4f6de4a36432026c965f417d04032)) - Assiar
+#### Continuous Integration
+- add GitHub Actions workflow (#5) - ([1a7d596](https://github.com/AssiarDev/LevelUp/commit/1a7d59633181bf6704791ac4cb49c4a643201ae4)) - Assiar
+#### Chores
+- set up Prettier and format codebase (#4) - ([19123bb](https://github.com/AssiarDev/LevelUp/commit/19123bb10e68eb888863e7b40f3e69a6ece5179a)) - Assiar
+
+- - -
+
 ## [0.1.0](https://github.com/AssiarDev/LevelUp/compare/d4c8e5565a7567724054720650ac4146a30148b8..0.1.0) - 2026-12-02
 #### Features
 - (**db**) add digest database schema and roles (#3) - ([0b2b834](https://github.com/AssiarDev/LevelUp/commit/0b2b834c843e65c4af9949dae2e876c3049028ec)) - Assiar
