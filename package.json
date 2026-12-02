@@ -15,7 +15,8 @@
     "start": "node --env-file-if-exists=.env dist/server.js",
     "test": "vitest run",
     "typecheck": "tsc",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "db:dev-roles": "tsx --env-file=.env src/scripts/setDevRolePasswords.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
