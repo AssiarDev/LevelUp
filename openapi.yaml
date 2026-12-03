@@ -1,0 +1,55 @@
+openapi: 3.0.3
+info:
+  title: Level Up API
+  version: 0.3.0
+  description: REST API of Level Up, the daily tech watch app for junior developers.
+paths:
+  /health:
+    get:
+      summary: Check that the API is running
+      tags: [Health]
+      responses:
+        '200':
+          description: The API is running
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    example: ok
+  /themes:
+    get:
+      summary: List the themes in their default order
+      description: The 7 themes of Level Up, sorted by default position (1 = Monday, 7 = Sunday). They give the rotation suggested during onboarding.
+      tags: [Themes]
+      responses:
+        '200':
+          description: The themes, sorted by default position
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Theme'
+        '500':
+          description: Unexpected error
+components:
+  schemas:
+    Theme:
+      type: object
+      required: [id, label, defaultPosition]
+      properties:
+        id:
+          type: integer
+          example: 1
+        label:
+          type: string
+          example: Architecture
+        defaultPosition:
+          type: integer
+          minimum: 1
+          maximum: 7
+          example: 1

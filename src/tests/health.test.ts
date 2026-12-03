@@ -1,6 +1,9 @@
+import express from 'express';
 import request from 'supertest';
 import { describe, it, expect } from 'vitest';
-import { app } from '../app.ts';
+import { healthRouter } from '../shared/http/health.ts';
+
+const app = express().use(healthRouter);
 
 describe('GET /health', () => {
   it("responds 200 with { status: 'ok' }", async () => {
