@@ -2,6 +2,14 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [0.3.0](https://github.com/AssiarDev/LevelUp/compare/d1ea3c3e4183647f1a0b9f5d5334ebff417d5397..0.3.0) - 2026-12-03
+#### Features
+- (**digest**) add GET /themes with Swagger documentation (#8) - ([f8f566d](https://github.com/AssiarDev/LevelUp/commit/f8f566d16964a4e4399add429e06f5310eabb4e0)) - Assiar
+#### Documentation
+- add README and contributing guide (#7) - ([d1ea3c3](https://github.com/AssiarDev/LevelUp/commit/d1ea3c3e4183647f1a0b9f5d5334ebff417d5397)) - Assiar
+
+- - -
+
 ## [0.2.0](https://github.com/AssiarDev/LevelUp/compare/19123bb10e68eb888863e7b40f3e69a6ece5179a..0.2.0) - 2026-12-02
 #### Features
 - (**digest**) add digest domain rules (#6) - ([6dfa3a5](https://github.com/AssiarDev/LevelUp/commit/6dfa3a5c45b4f6de4a36432026c965f417d04032)) - Assiar
