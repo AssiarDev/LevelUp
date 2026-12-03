@@ -1,6 +1,16 @@
-import express from 'express';
+import express, { type Express } from 'express';
+import type { ThemeRepository } from './modules/digest/application/themeRepository.ts';
 import { healthRouter } from './shared/http/health.ts';
 
-export const app = express();
+export type AppDependencies = { themeRepository: ThemeRepository };
 
-app.use(healthRouter);
+/**
+ * Builds the Express application from its dependencies, without opening any connection.
+ * @param deps - The adapters the routes need
+ * @returns The application, ready to listen or to be tested
+ */
+export function createApp(deps: AppDependencies): Express {
+  const app = express();
+  app.use(healthRouter);
+  return app;
+}
