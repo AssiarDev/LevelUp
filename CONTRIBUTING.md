@@ -17,7 +17,9 @@ After each merge, the CI publishes a new version (tag and changelog) when a `fea
 `mise run hooks:install` installs two hooks:
 
 - `commit-msg` rejects a message that does not follow Conventional Commits
-- `pre-commit` runs the type check, the formatting check and the tests
+- `pre-commit` runs the type check and the formatting check
+
+The tests do not run before each commit: the CI runs them on every pull request. Run `npm test` before pushing.
 
 After a change to `cog.toml`, run `mise run hooks:install` again: the hooks are copies.
 

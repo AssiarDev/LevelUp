@@ -10,7 +10,7 @@ owner = "AssiarDev"
 
 [git_hooks.pre-commit]
 script = """#!/bin/sh
-npm run typecheck && npm run format:check && npm test
+npm run typecheck && npm run format:check
 """
 
 [git_hooks.commit-msg]
