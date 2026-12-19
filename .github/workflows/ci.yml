@@ -78,9 +78,35 @@ jobs:
       - name: Build
         run: npm run build
 
-  release:
+  migrate:
     runs-on: ubuntu-latest
     needs: [lint-commits, typecheck, format, test, build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment: production
+    concurrency:
+      group: production-migrations
+      cancel-in-progress: false
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Install Node with mise
+        uses: jdx/mise-action@v5
+        with:
+          install_args: node
+      - name: Install dependencies
+        run: npm ci
+      - name: Mask database connection details
+        env:
+          MIGRATION_DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL }}
+        run: node src/scripts/maskDatabaseUrl.ts
+      - name: Apply migrations
+        env:
+          MIGRATION_DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL }}
+        run: npx prisma migrate deploy
+
+  release:
+    runs-on: ubuntu-latest
+    needs: [lint-commits, typecheck, format, test, build, migrate]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       contents: write
