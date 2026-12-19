@@ -1,6 +1,6 @@
 # 0009. Hosting on Render (API) and Neon (database)
 
-- Status: Accepted
+- Status: Accepted, migrations part superseded by [0013](0013-ci-production-migrations.md)
 - Date: 2026-12-03
 
 ## Context
